@@ -1,28 +1,28 @@
 services:
   db:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
-      POSTGRES_USER: earth_user
-      POSTGRES_PASSWORD: earth_password
-      POSTGRES_DB: earthpulse
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U earth_user -d earthpulse"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 5
 
   backend:
     build: ./backend
+    restart: unless-stopped
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: postgresql://earth_user:earth_password@db:5432/earthpulse
+      DATABASE_URL: ${DATABASE_URL}
       DEBUG: "false"
-      # In production, set this to your actual frontend origin(s):
-      # CORS_ORIGINS: '["https://yourdomain.com"]'
-      CORS_ORIGINS: '["http://localhost"]'
+      CORS_ORIGINS: ${CORS_ORIGINS}
     depends_on:
       db:
         condition: service_healthy
@@ -31,11 +31,9 @@ services:
     build:
       context: ./frontend
       args:
-        # Vite bakes these into the bundle at build time.
-        # For production, set VITE_API_BASE_URL / VITE_WS_BASE_URL to your
-        # actual backend URL before running docker compose build.
-        VITE_API_BASE_URL: http://localhost:8000
-        VITE_WS_BASE_URL: ws://localhost:8000
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL}
+        VITE_WS_BASE_URL: ${VITE_WS_BASE_URL}
+    restart: unless-stopped
     ports:
       - "80:80"
     depends_on:

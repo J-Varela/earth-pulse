@@ -34,7 +34,9 @@ pnpm-debug.log*
 *.sw?
 
 # Docker
+.env
 *.env
+!.env.example
 
 # OS
 Thumbs.db
