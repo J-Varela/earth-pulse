@@ -1,0 +1,14 @@
+.git
+.gitignore
+docs
+frontend
+backend/.venv
+backend/__pycache__
+backend/.pytest_cache
+backend/src/.env
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+node_modules
+dist
