@@ -34,6 +34,11 @@ function clusterEvents(events, minDist) {
   return accepted
 }
 
+function getPhaseSeed(position) {
+  const seed = position.x * 12.9898 + position.y * 78.233 + position.z * 37.719
+  return ((Math.sin(seed) * 43758.5453) % 1 + 1) % 1
+}
+
 function VolcanoMarker({ position, alertLevel, onSelect }) {
   const lavaRef = useRef()
   const baseGlowRef = useRef()
@@ -48,7 +53,7 @@ function VolcanoMarker({ position, alertLevel, onSelect }) {
   )
 
   const color = alertColor(alertLevel)
-  const phase = useMemo(() => Math.random(), [])
+  const phase = useMemo(() => getPhaseSeed(position), [position])
   const coneHeight = 0.04
   const coneRadius = 0.01
 

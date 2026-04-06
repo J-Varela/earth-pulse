@@ -17,6 +17,11 @@ function stormColor(category, stormType) {
   return '#94a3b8' // slate — Tropical Depression / unknown
 }
 
+function getPhaseSeed(position) {
+  const seed = position.x * 12.9898 + position.y * 78.233 + position.z * 37.719
+  return (((Math.sin(seed) * 43758.5453) % 1 + 1) % 1) * Math.PI * 2
+}
+
 // ---------------------------------------------------------------------------
 // Single storm marker — animated concentric swirl
 // ---------------------------------------------------------------------------
@@ -38,7 +43,7 @@ function StormMarker({ position, category, stormType, onSelect }) {
     [position],
   )
 
-  const phase = useMemo(() => Math.random() * Math.PI * 2, [])
+  const phase = useMemo(() => getPhaseSeed(position), [position])
 
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime() + phase

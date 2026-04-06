@@ -27,6 +27,11 @@ function clusterEvents(events, minDist) {
   return accepted
 }
 
+function getPhaseSeed(position) {
+  const seed = position.x * 12.9898 + position.y * 78.233 + position.z * 37.719
+  return ((Math.sin(seed) * 43758.5453) % 1 + 1) % 1
+}
+
 function EarthquakeMarker({ position, magnitude = 1, onSelect }) {
   const ring1Ref = useRef()
   const ring2Ref = useRef()
@@ -48,7 +53,7 @@ function EarthquakeMarker({ position, magnitude = 1, onSelect }) {
   const coreSize = Math.max(0.003, Math.min(magnitude * 0.002, 0.008))
   // Cap ring expansion so rings don't bleed into neighbouring markers
   const maxRingScale = Math.max(0.018, Math.min(magnitude * 0.012, 0.055))
-  const phase = useMemo(() => Math.random(), [])
+  const phase = useMemo(() => getPhaseSeed(position), [position])
 
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime()

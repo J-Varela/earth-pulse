@@ -20,6 +20,17 @@ class Settings(BaseSettings):
     storm_poll_interval_seconds: int = 900
     volcanic_activity_poll_interval_seconds: int = 300
 
+    @field_validator("debug", mode="before")
+    @classmethod
+    def parse_debug_value(cls, value):
+        if isinstance(value, str):
+            normalized = value.strip().lower()
+            if normalized in {"1", "true", "yes", "on", "debug", "development", "dev"}:
+                return True
+            if normalized in {"0", "false", "no", "off", "release", "production", "prod"}:
+                return False
+        return value
+
     @field_validator("database_url")
     @classmethod
     def database_url_must_be_set(cls, v: str) -> str:

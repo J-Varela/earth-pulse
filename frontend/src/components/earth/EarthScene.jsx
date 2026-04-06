@@ -27,7 +27,7 @@ function CameraAnimator({ focusTarget }) {
       dist * Math.cos(phi),
       dist * Math.sin(phi) * Math.sin(theta),
     )
-  }, [focusTarget])
+  }, [camera, focusTarget])
 
   useFrame(() => {
     if (!targetPos.current) return
